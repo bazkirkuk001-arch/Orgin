@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Of Origin</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600&family=Roboto:wght@400;500&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            padding: 18px 16px;
+            margin-top: 12px;
+        }
+
+        h1 {
+            font-family: 'Roboto Slab', serif;
+            color: #4a4a4a;
+            font-size: 24px;
+            font-weight: 600;
+            border-bottom: 1px solid #d4d4d4;
+            padding-bottom: 14px;
+            margin: 0 0 24px 0;
+        }
+
+        /* Her satır her çözünürlükte 2 sütun: sol etiket, sağ kırmızı değer */
+        .row {
+            display: grid;
+            grid-template-columns: minmax(112px, 150px) minmax(0, 1fr);
+            column-gap: 14px;
+            align-items: start;
+            margin-bottom: 16px;
+            width: 100%;
+        }
+
+        .label {
+            font-family: 'Roboto Slab', serif;
+            color: #777777;
+            font-size: 13px;
+            line-height: 1.45;
+            text-align: left;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        .value {
+            color: #c0392b;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.45;
+            text-transform: uppercase;
+            text-align: left;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .error-message {
+            color: #d9534f;
+            font-size: 18px;
+            text-align: center;
+            margin-top: 50px;
+            display: none;
+        }
+
+        /* Dar mobil ekranlarda sağdaki kırmızı alana daha fazla yer açar */
+        @media (max-width: 480px) {
+            .container {
+                padding: 14px 12px;
+            }
+
+            h1 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+
+            .row {
+                grid-template-columns: minmax(96px, 118px) minmax(0, 1fr);
+                column-gap: 10px;
+                margin-bottom: 14px;
+            }
+
+            .label,
+            .value {
+                font-size: 12px;
+                line-height: 1.4;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Certificate Of Origin</h1>
+
+        <div id="certificate-content">
+            <div class="row">
+                <div class="label">Exporter:</div>
+                <div class="value" id="exporter">...</div>
+            </div>
+
+            <div class="row">
+                <div class="label">Invoice No.:</div>
+                <div class="value" id="invoice">...</div>
+            </div>
+
+            <div class="row">
+                <div class="label">Country/Region of Destination:</div>
+                <div class="value" id="country">...</div>
+            </div>
+
+            <div class="row">
+                <div class="label">H.S.Code:</div>
+                <div class="value" id="hscode">...</div>
+            </div>
+
+            <div class="row">
+                <div class="label">Place of Issue:</div>
+                <div class="value" id="place">...</div>
+            </div>
+
+            <div class="row">
+                <div class="label">Date of Issue:</div>
+                <div class="value" id="date">...</div>
+            </div>
+        </div>
+
+        <div class="error-message" id="error-msg">
+            Document Not Found.
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const certNo = urlParams.get('certNo');
+        const invNo = urlParams.get('invNo');
+
+        fetch('../data.json')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (certNo && invNo && data[certNo] && data[certNo].invoice === invNo) {
+                    const belge = data[certNo];
+                    document.getElementById('exporter').textContent = belge.exporter ?? '';
+                    document.getElementById('invoice').textContent = belge.invoice ?? '';
+                    document.getElementById('country').textContent = belge.country ?? '';
+                    document.getElementById('hscode').textContent = belge.hscode ?? '';
+                    document.getElementById('place').textContent = belge.place ?? '';
+                    document.getElementById('date').textContent = belge.date ?? '';
+                } else {
+                    document.getElementById('certificate-content').style.display = 'none';
+                    document.getElementById('error-msg').style.display = 'block';
+                }
+            })
+            .catch(() => {
+                document.getElementById('certificate-content').style.display = 'none';
+                document.getElementById('error-msg').style.display = 'block';
+            });
+    </script>
+
+</body>
+</html>
