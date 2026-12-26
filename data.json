@@ -1,0 +1,34 @@
+{
+  "25C3705B0A36/00081": {
+    "invoice": "25CIH017",
+    "exporter": "SHANDONG MONT PRO INTERNATIONAL TRADING CO.,LTD BLOCK A, HENGFENG BUILDING GUANGRAO COUNTY DONGYING CITY SHANDONG PROVINCE CHINA",
+    "country": "IRAQ",
+    "hscode": "4011",
+    "place": "Qingdao, China / 青岛海关",
+    "date": "MAY.14,2025"
+  },
+  "25C3705B0A36/00273": {
+    "invoice": "25CIH041",
+    "exporter": "SHANDONG MONT PRO INTERNATIONAL TRADING CO.,LTD ROOM 201-2, URBAN EMPOWERMENT CENTER, NO.817 BING SHENG ROAD, LE'AN STREET, GUANGRAO COUNTY, DONGYING CITY, SHANDONG PROVINCE, CHINA.",
+    "country": "IRAQ",
+    "hscode": "4011",
+    "place": "Qingdao, China / 青岛海关",
+    "date": "NOV.28,2025"
+  },
+  "CCPIT4932600010429": {
+    "invoice": "25RA1102",
+    "exporter": "SHANDONG BEPRO BUILDING MATERIALS CO.,LTD LIZHUANG INDUSTRIAL ZONE, TANCHENG TOWN, LINYI, SHANDONG, CHINA",
+    "country": "IRAQ",
+    "hscode": "73012000",
+    "place": "Linyi, China / 临沂",
+    "date": "FEB.10,2026"
+  },
+  "CCPIT4932600006923": {
+    "invoice": "25RA1026-27",
+    "exporter": "SHANDONG BEPRO BUILDING MATERIALS CO.,LTD LIZHUANG INDUSTRIAL ZONE, TANCHENG TOWN, LINYI, SHANDONG, CHINA",
+    "country": "IRAQ",
+    "hscode": "730120, 392590",
+    "place": "Linyi, China / 临沂",
+    "date": "JAN.20,2026"
+  }
+}
